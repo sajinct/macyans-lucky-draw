@@ -20,6 +20,7 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run test:demo
+      - run: node --experimental-strip-types scripts/test-admin.mjs
       - run: npm run build:pages
         env:
           NEXT_PUBLIC_DEMO_URL: ${{ vars.NEXT_PUBLIC_DEMO_URL }}

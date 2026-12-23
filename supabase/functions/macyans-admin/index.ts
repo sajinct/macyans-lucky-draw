@@ -1,3 +1,4 @@
+import {manageUsers} from "./users.ts";
 // No anonymous admin operations. Authenticate against Supabase Auth on
 // each request and read the role from server-managed app_metadata only.
 const origins = new Set(["https://sajinct.github.io", "http://127.0.0.1:3000", "http://localhost:3000"]);
@@ -33,6 +34,9 @@ Deno.serve(async (req) => {
       return send({error:"This account does not have admin access."},403);
 
     const body = await req.json().catch(()=>null);
+    if(typeof body?.action==="string" && body.action.startsWith("users.")){
+      return await manageUsers(url,key,user,body,send);
+    }
     const b:Record<string,unknown> = {action:"admin"};
     if (body?.action === "settings") {
       const {price,prizes} = body;

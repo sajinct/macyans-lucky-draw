@@ -12,9 +12,13 @@ The function only invokes a restricted demo RPC. It reads the configured prizes 
 
 ## Admin dashboard
 
-[Open Admin](https://sajinct.github.io/macyans-lucky-draw/admin/) and request a Supabase email link. Open it in the same browser profile. Sessions are kept in memory and end on reload or sign-out. Only the temporary PKCE verifier is stored between tabs. Configure SMTP in Supabase for email delivery to addresses outside the project team.
+[Open Admin](https://sajinct.github.io/macyans-lucky-draw/admin/) and sign in with your Supabase email and password. Use **Forgot password?** to request a reset link and open it in the same browser profile. Sessions are kept in memory and end on reload or sign-out. Only the temporary PKCE verifier is stored between tabs. Configure SMTP in Supabase for email delivery to addresses outside the project team.
 
-The macyans-admin Edge Function checks the Supabase user and server-controlled `app_metadata.macyans_admin` on every request. A signed-in user without that boolean flag is denied. Only assign it to a verified owner from a trusted backend via the Auth Admin API. The login form does not register users. Admins can update the price and prize labels, see aggregate demo activity and manage local checkout sellers and records.
+The macyans-admin Edge Function checks the Supabase user and server-controlled `app_metadata.macyans_admin` on every request. A signed-in user without that boolean flag is denied. For the first verified owner set both `macyans_admin` and `macyans_owner` to true in app metadata via the trusted Auth Admin API. The login form does not register users. Admins can update the price and prize labels, see aggregate demo activity and manage local checkout sellers and records.
+
+The **Users** tab supports finding, creating, editing and deleting accounts and changing passwords. Admins can manage regular users. Only the protected owner can grant admin rights or manage other admins. Nobody can delete their own account or demote the owner through this dashboard. New accounts are confirmed immediately without sending an invitation. Verify addresses before granting access. Never use a real password in issue reports or test scripts.
+
+For production, host the admin on a dedicated secure origin. GitHub Pages serves this demo only. Password requests go directly to Supabase over HTTPS.
 
 ## Development
 

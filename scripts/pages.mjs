@@ -9,7 +9,7 @@ if (!/^\/[a-zA-Z0-9_-]+$/.test(base)) throw Error("Invalid project path");
 
 // Build in an isolated directory. Never copy the server route or any env files.
 for (const dir of ["app/admin","public"]) mkdirSync(".pages/"+dir,{recursive:true});
-for (const file of ["layout.jsx","page.jsx","Wheel.jsx","admin/page.jsx"])
+for (const file of ["layout.jsx","page.jsx","Wheel.jsx","admin/page.jsx","admin/Users.jsx"])
   copyFileSync("app/"+file,".pages/app/"+file);
 if (!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.startsWith("sb_publishable_"))
   throw Error("Missing Supabase publishable key.");

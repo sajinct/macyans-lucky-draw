@@ -35,3 +35,27 @@
  .management .back {font-size:13px}
  .loginArea {min-height:calc(100vh - 64px)}
 }
+.management .tabs{flex-wrap:wrap}
+.usersHead{margin-top:0;flex-wrap:wrap}
+.userLine,.userActions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.userLine{justify-content:space-between;border-bottom:1px solid #ece3d1;padding:20px 0}
+.userLine>div{min-width:0;overflow-wrap:anywhere}
+.userLine strong{font-size:17px}
+.userLine strong+div{margin-top:3px;color:#52695f;font-size:14px}
+.roleBadge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:#e5efe5;margin-top:7px}
+.userActions button{font-size:14px;gap:6px}
+.userActions svg{width:16px;height:16px}
+.userActions .danger{color:var(--red)}
+.userEditor{max-width:540px}
+.userEditor h2{margin:24px 0 14px}
+.userEditor label{overflow-wrap:anywhere}
+.userEditor input[readonly]{background:#f6f4ee;color:#66746d}
+.userEditor p{font-size:14px}
+.userEditor .row{justify-content:flex-start;gap:30px}
+@media(max-width:550px){
+.management .tabs{justify-content:space-between}
+.management .tabs button{padding:9px 10px;font-size:14px}
+.userActions{gap:15px}
+.usersHead .green{padding:10px 13px}
+.usersHead h2{font-size:22px}
+}
