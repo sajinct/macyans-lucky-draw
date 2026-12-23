@@ -13,6 +13,7 @@ import {
   Trophy,
   Crown,
 } from "lucide-react";
+import {useApp} from "./Pwa";
 import Wheel from "./Wheel";
 import Admin from "./Admin";
 const demoUrl = process.env.NEXT_PUBLIC_DEMO_URL;
@@ -59,6 +60,7 @@ export default function Home() {
   const [angles, setAngles] = useState({ spin: 0, bonus: 0 });
   const [error, setError] = useState({});
   const [busy, setBusy] = useState(false);
+  const app=useApp(busy);
   const dialog = useRef(null),
     form = useRef(null);
   const phones = [...new Set(state.tickets.map((t) => t.phone))];
@@ -81,19 +83,20 @@ export default function Home() {
     const sync = () => setActive(location.hash.slice(1) || "home");
     sync();
     window.addEventListener("hashchange", sync);
-    request("load", {}, controller.signal)
+    if(app.online) request("load", {}, controller.signal)
       .then((data) => {
+        setError({});
         setState(data);
         setPhone(data.tickets[0]?.phone || "");
       })
       .catch((e) => {
-        if (!controller.signal.aborted) setError({ spin: e.message });
+        if (!controller.signal.aborted && navigator.onLine) setError({ spin: e.message });
       });
     return () => {
       controller.abort();
       window.removeEventListener("hashchange", sync);
     };
-  }, []);
+  }, [app.online]);
 
   async function checkout(e) {
     e.preventDefault();
@@ -161,6 +164,7 @@ export default function Home() {
   }
   return (
     <>
+      {app.info}
       <header>
         <div className="wrap bar">
           <a className="brand" href="#home">
@@ -180,17 +184,18 @@ export default function Home() {
             <a className={active === "bonus" ? "active" : ""} href="#bonus">
               Bonus Spin
             </a>
+            {app.button}
           </nav>
-          <button className="green wallet" onClick={() => open("My Coupons")}>
+          <button disabled={!app.online} className="green wallet" onClick={() => open("My Coupons")}>
             <Ticket />
             My Coupons
           </button>
           <button
             className="menu"
             onClick={() => setMenu(!menu)}
-            aria-label="Toggle navigation"
+            aria-label="Toggle navigation" aria-expanded={menu}
           >
-            <Menu />
+            {menu?<X/>:<Menu/>}
           </button>
         </div>
       </header>
@@ -207,7 +212,7 @@ export default function Home() {
             </h1>
             <p>{demoUrl ? "Try the demo draw. No real payments or prizes." : "Buy a coupon, spin the wheel & win prizes!"}</p>
             <div className="actions">
-              <button className="red buy" onClick={buy}>
+              <button className="red buy" onClick={buy} disabled={!app.online}>
                 <Ticket />
                 {demoUrl ? "Try Coupon" : "Buy Coupon"} <span>₹{state.price}</span>
               </button>
@@ -280,11 +285,11 @@ export default function Home() {
               />
             </label>
             <small role="alert">{error.spin}</small>
-            <button disabled={busy} className="red">
+            <button disabled={busy || !app.online} className="red">
               <RotateCw />
               Spin the Wheel
             </button>
-            <button type="button" className="link buy" onClick={buy}>
+            <button type="button" className="link buy" onClick={buy} disabled={!app.online}>
               Buy a coupon
             </button>
           </form>
@@ -325,7 +330,7 @@ export default function Home() {
             <button
               className="red"
               id="bonusBtn"
-              disabled={!!won || busy}
+              disabled={!!won || busy || !app.online}
               onClick={count === 5 ? () => play("bonus") : buy}
             >
               {won
@@ -338,7 +343,8 @@ export default function Home() {
         </section>
       </main>
       <footer className="wrap">
-        © 2026 Macyans · Demo draw{" "}
+        <span>© 2026 Macyans · Demo draw <span className="version">v{app.version}</span></span>
+        {app.button}
         <button className="how" onClick={() => open("How it works")}>
           How it works
         </button>
@@ -356,6 +362,7 @@ export default function Home() {
           <X />
         </button>
         <div id="content">
+          {!app.online&&<small role="status">Reconnect to use your coupons.</small>}
           <h2 id="title">{title}</h2>
           {title === "Buy Coupons" && (
             <form id="checkout" onSubmit={checkout}>
@@ -408,7 +415,7 @@ export default function Home() {
                 Demo checkout. No payment will be taken. {!demoUrl && "Use sample details."}
                 Coupons are saved for this browser.
               </p>
-              <button className="red" disabled={busy}>
+              <button className="red" disabled={busy || !app.online}>
                 {demoUrl ? "Get demo coupons" : <>Get coupons · ₹{qty * state.price}</>}
               </button>
             </form>
@@ -436,7 +443,7 @@ export default function Home() {
                   )}
                 </div>
               ))}
-              <button className="green" onClick={buy}>
+              <button className="green" onClick={buy} disabled={!app.online}>
                 Buy Coupons
               </button>
             </>
@@ -460,7 +467,7 @@ export default function Home() {
                 Demo only. Use this browser to access your coupons. Clearing
                 site data removes access.
               </p>
-              <button className="red" onClick={buy}>
+              <button className="red" onClick={buy} disabled={!app.online}>
                 Buy Coupon
               </button>
             </>

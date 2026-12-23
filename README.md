@@ -4,6 +4,16 @@ A Next.js and Supabase coupon and prize-wheel demo. No actual payments, deliveri
 
 [Open the GitHub Pages demo](https://sajinct.github.io/macyans-lucky-draw/)
 
+## Install and update
+
+On mobile, open the menu and choose **Install app**. The footer has the same control. In iOS Safari, use Share, then Add to Home Screen. Use an ordinary browser window rather than private browsing.
+
+The footer shows the package version with the GitHub Actions run and attempt numbers. Each deployment rebuilds the service worker from the exported home page and its assets. It checks on launch, resume, reconnect and every 15 minutes while the draw is open. An update refreshes the public draw after dialogs close and the spin and form are idle. Admin pages refresh on the next visit.
+
+Offline mode shows a static preview after the first successful online visit. Live prices, coupon claims, spins and admin operations require connectivity. Only public static resources are cached. The worker ignores API calls, admin navigation, and all POST requests.
+
+Run `node scripts/test-pwa.mjs` after `npm run build:pages` with Chrome installed. The test checks installability, mobile layouts, an offline launch, cache boundaries and a simulated update. Use `LIVE=1` to test the deployed site without simulating a release.
+
 ## Public demo
 
 The static export uses a public Supabase Edge Function. It supports loading a demo wallet, claiming sample coupons, spinning once per coupon and unlocking a bonus after five coupons. The draw does not collect buyer names, phone numbers or payment details. A random wallet identifier lives in browser storage. Clearing site data removes access. Use this only for sample draws.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x2=".7" y2="1"><stop stop-color="#116349"/><stop offset="1" stop-color="#032e21"/></linearGradient>
+    <linearGradient id="red" x2=".1" y2="1"><stop stop-color="#ff5349"/><stop offset="1" stop-color="#b80820"/></linearGradient>
+    <linearGradient id="gold"><stop stop-color="#ecb747"/><stop offset=".48" stop-color="#ffec9d"/><stop offset="1" stop-color="#edb137"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0H512V512H0Z"/>
+  <path fill="none" stroke="url(#gold)" stroke-width="24" d="M256 205C238 100 160 88 157 147Q153 195 256 205C274 100 352 88 355 147Q359 195 256 205Z"/>
+  <rect x="119" y="229" width="274" height="165" rx="24" fill="url(#red)"/>
+  <path fill="#960e1b" d="M119 245H393V276H119Z"/>
+  <rect x="98" y="189" width="316" height="70" rx="17" fill="url(#red)"/>
+  <path fill="url(#gold)" d="M225 189H287V259H225ZM231 259H281V394H231Z"/>
+  <path fill="#ffdf89" d="M104 93Q110 130 141 132Q108 135 104 171Q99 135 66 132Q98 131 104 93M407 118Q411 144 434 147Q412 149 407 175Q404 149 380 147Q403 145 407 118"/>
+</svg>

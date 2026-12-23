@@ -8,7 +8,8 @@
     "test": "node test.mjs",
     "preview": "node preview.mjs --preview",
     "build:pages": "node scripts/pages.mjs",
-    "test:demo": "node scripts/test-demo.mjs"
+    "test:demo": "node scripts/test-demo.mjs",
+    "postbuild": "node scripts/pwa.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
@@ -20,5 +21,6 @@
   "devDependencies": {
     "playwright": "1.66.1",
     "@electric-sql/pglite": "0.6.4"
-  }
+  },
+  "version": "1.0.0"
 }

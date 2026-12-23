@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "Macyans Christmas Lucky Draw",
+  "short_name": "Macyans",
+  "description": "Explore the Christmas prizes, collect demo coupons and spin the wheel.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbf3",
+  "theme_color": "#094531",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Spin to Win",
+      "url": "./#draw"
+    },
+    {
+      "name": "Bonus Spin",
+      "url": "./#bonus"
+    }
+  ]
+}

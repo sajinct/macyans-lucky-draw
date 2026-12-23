@@ -19,3 +19,4 @@ out/
 *.pem
 *.key
 *.log
+/public/sw.js

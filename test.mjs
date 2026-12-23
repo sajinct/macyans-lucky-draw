@@ -37,13 +37,13 @@ try {
   const code = await page.inputValue("[name=code]");
   await click("#spin .red");
   await page.waitForSelector("#content h3");
-  await click(".close");
+  await click("dialog[open] .close");
   await page.fill("[name=code]", code);
   await click("#spin .red");
   await page.waitForSelector("#spin small:not(:empty)");
   await click("#bonusBtn");
   await page.waitForSelector("#content h3");
-  await click(".close");
+  await click("dialog[open] .close");
   await page.reload();
   await page.waitForSelector("#bonusBtn:disabled");
   await click("#admin");

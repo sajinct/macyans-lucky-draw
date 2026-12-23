@@ -867,3 +867,59 @@ body:has(dialog[open]) {
     min-height: 33vw;
   }
 }
+
+/* Installed app and compact touch layouts */
+.connection {
+  position:sticky;top:0;z-index:10;
+  background:var(--green);color:#fff;text-align:center;
+  padding:10px 14px;font-size:14px;font-weight:650;
+}
+.install {color:var(--green);min-height:44px;gap:7px}
+.install svg {width:18px;height:18px}
+nav .install {display:none}
+.installHelp img {border-radius:15px;margin-bottom:12px}
+.installHelp p svg {vertical-align:text-bottom;width:17px;height:17px}
+.version {font-size:12px;white-space:nowrap;opacity:.8;margin-left:6px}
+footer {padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media(max-width:850px) {
+  .menu,.close {min-width:44px;min-height:44px}
+  .menu {margin-right:-8px}
+  .wallet,.brand,.how,.link,nav a,footer a,#admin,.management .back,.userActions button,.management .tabs button {
+    min-height:44px;
+  }
+  nav.open {gap:2px;padding-block:10px 16px;box-shadow:0 10px 18px #1232}
+  nav.open a,nav.open .install {display:flex;align-items:center;justify-content:flex-start}
+  nav.open .install {border-top:1px solid #e4decc;margin-top:6px;padding-top:6px}
+  nav.open .active:after {display:none}
+  .management .tabs {row-gap:4px}
+  .coupon button,.row button {min-height:44px;min-width:44px}
+}
+@media(max-width:700px) {
+  footer.wrap {justify-content:space-between;gap:4px 12px;padding-top:22px;font-size:14px}
+  footer.wrap>span {order:2;width:100%;border-top:1px solid #e4decc;padding-top:15px;font-size:13px;text-align:center}
+  footer .how {margin-left:0}
+  footer .install {margin-right:auto}
+  .bar {gap:7px}
+  .hero h1 {font-size:clamp(43px,14vw,75px)}
+  .sectionTitle {font-size:clamp(24px,7.4vw,29px)}
+  .close {top:9px;right:9px}
+  dialog {max-width:94vw}
+  .management .loginCard h1 {font-size:clamp(28px,8.8vw,38px)}
+  .management .loginCard {min-width:0}
+}
+@media(max-width:360px) {
+  .sectionTitle span:first-child:before,.sectionTitle span:last-child:after {width:18px}
+  .actions .red {font-size:13px}
+  .management .tabs button {padding:7px;font-size:13px}
+  .management .workspace {padding:16px}
+  .bar {gap:4px}
+  .bar .wallet {padding-inline:7px}
+  .bar .brand {font-size:22px}
+  .hero p {font-size:12.5px}
+  .row {gap:7px}
+  .panel>form,.bonusInfo {padding:17px}
+}
+@media(display-mode:standalone) {
+  .install {display:none!important}
+  body {overscroll-behavior-x:none}
+}
