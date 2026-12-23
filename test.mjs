@@ -48,7 +48,7 @@ try {
   await page.waitForSelector("#bonusBtn:disabled");
   await click("#admin");
   await page.fill("[type=password]", "test");
-  await click("dialog .green");
+  await click("dialog[open] .green");
   await page.waitForSelector("table");
   assert.equal(await page.locator("tr").count(), 7);
   const api = async (data) =>
