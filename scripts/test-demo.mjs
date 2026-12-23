@@ -13,6 +13,7 @@ try {
   for (const role of ["anon","authenticated"]) {
     await db.exec("set role "+role);
     await assert.rejects(rpc("load"),/permission denied/);
+    await assert.rejects(db.query("select public.macyans_demo_summary()"),/permission denied/);
   }
   await db.exec("set role service_role");
   await assert.rejects(rpc("admin"),/Invalid action/);
@@ -26,6 +27,8 @@ try {
   assert.equal((await rpc("bonus")).result,"₹10");
   await assert.rejects(rpc("bonus"),/already/);
   await assert.rejects(rpc("buy",null,wallet,21),/quantity/);
+  const stats=await db.query("select public.macyans_demo_summary() as data");
+  assert.deepEqual(stats.rows[0].data,{wallets:1,coupons:5,spins:1,bonuses:1});
   await db.exec("reset role");
   assert.equal((await db.query("select count(*)::int as n from macyans.tickets")).rows[0].n,0);
   console.log("Demo wallet isolation, roles, limits and redemption passed.");

@@ -13,7 +13,9 @@ export async function POST(req) {
   const b = await req.json().catch(() => null);
   if (!["load", "spin", "bonus", "buy", "admin"].includes(b?.action))
     return fail("Invalid action.");
+  const preview = process.env.MACYANS_PREVIEW === "1" && process.env.SUPABASE_URL?.startsWith("http://127.0.0.1:");
   if (b.action === "admin") {
+    if (!preview) return fail("Use Supabase admin sign-in.", 403);
     if (
       !process.env.ADMIN_PASSWORD ||
       b.password !== process.env.ADMIN_PASSWORD
@@ -81,7 +83,7 @@ export async function POST(req) {
       503,
     );
   }
-  const res = NextResponse.json(data);
+  const res = NextResponse.json({...data,preview});
   res.cookies.set("draw", w, {
     httpOnly: true,
     sameSite: "lax",

@@ -6,9 +6,15 @@ A Next.js and Supabase coupon and prize-wheel demo. No actual payments, deliveri
 
 ## Public demo
 
-The static export uses a public Supabase Edge Function. It supports loading a demo wallet, claiming sample coupons, spinning once per coupon and unlocking a bonus after five coupons. There is no public admin login, name, phone number or payment form. A random wallet identifier lives in browser storage. Clearing site data removes access. Use this only for sample draws.
+The static export uses a public Supabase Edge Function. It supports loading a demo wallet, claiming sample coupons, spinning once per coupon and unlocking a bonus after five coupons. The draw does not collect buyer names, phone numbers or payment details. A random wallet identifier lives in browser storage. Clearing site data removes access. Use this only for sample draws.
 
-The function only invokes a restricted demo RPC. It reads the configured prizes and price and stores sample coupons in a separate table. Demo activity does not affect seller quotas or sales. The database enforces a 50-coupon wallet cap and a global rolling 24-hour limit of 5,000 entries. The Edge Function uses the runtime's server credentials. No database key is needed to build the static site.
+The function only invokes a restricted demo RPC. It reads the configured prizes and price and stores sample coupons in a separate table. Demo activity does not affect seller quotas or sales. The database enforces a 50-coupon wallet cap and a global rolling 24-hour limit of 5,000 entries. The Edge Function uses the runtime's server credentials. The browser uses only the Supabase publishable key for authentication.
+
+## Admin dashboard
+
+[Open Admin](https://sajinct.github.io/macyans-lucky-draw/admin/) and request a Supabase email link. Open it in the same browser profile. Sessions are kept in memory and end on reload or sign-out. Only the temporary PKCE verifier is stored between tabs. Configure SMTP in Supabase for email delivery to addresses outside the project team.
+
+The macyans-admin Edge Function checks the Supabase user and server-controlled `app_metadata.macyans_admin` on every request. A signed-in user without that boolean flag is denied. Only assign it to a verified owner from a trusted backend via the Auth Admin API. The login form does not register users. Admins can update the price and prize labels, see aggregate demo activity and manage local checkout sellers and records.
 
 ## Development
 
@@ -21,14 +27,16 @@ Use Node 22 or newer and run `npm ci`.
 
 ## Local administration
 
-For persistent storage, create a Supabase project and apply both migrations in order with the Supabase CLI. Copy .env.example to .env.local. Set SUPABASE_URL, SUPABASE_SECRET_KEY and a strong unique ADMIN_PASSWORD. Keep all three server settings outside version control. Run `npm run dev -- -H 127.0.0.1` or `npm start -- -H 127.0.0.1` after building.
+For persistent storage, create a Supabase project and apply all migrations in order with the Supabase CLI. Copy .env.example to .env.local. Set SUPABASE_URL and SUPABASE_SECRET_KEY for the server. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY for the browser. Allow the exact admin callback URL in Supabase Auth, including the trailing slash. Run `npm run dev -- -H 127.0.0.1` or `npm start -- -H 127.0.0.1` after building.
 
-The local admin panel manages prices, prize labels, seller quotas and sales. Its password-based login is for local development. Do not expose that server publicly. Real sales would require authenticated accounts, verified payments, abuse controls, inventory, fulfillment and a review of draw rules.
+The local admin panel manages prices, prize labels, seller quotas and sales. Only the isolated PGlite preview uses ADMIN_PASSWORD. The connected app requires Supabase Auth. Do not expose that server publicly. Real sales would require authenticated accounts, verified payments, abuse controls, inventory, fulfillment and a review of draw rules.
 
 ## Pages deployment
 
 Deploy the demo function from the linked Supabase project with `supabase functions deploy macyans-demo --no-verify-jwt`. The function intentionally accepts anonymous demo requests. Set the allowed origin in its source to your Pages origin if forking. The database RPC itself is restricted to the service role.
 
-Set the GitHub Actions repository variable NEXT_PUBLIC_DEMO_URL to the public function URL ending in /functions/v1/macyans-demo. Enable GitHub Actions as the Pages source. The workflow exports the frontend from an isolated directory and publishes only .pages/out. To build it locally, set the same environment variable and run `npm run build:pages`. NEXT_PUBLIC_BASE_PATH defaults to /macyans-lucky-draw.
+Deploy `supabase functions deploy macyans-admin --no-verify-jwt` as well. It performs its own access-token verification with Supabase Auth. Configure the trusted origins for your deployment and add the exact Pages admin URL to Auth redirect URLs.
 
-Never place passwords, keys or tokens in public variables or static files.
+Set the GitHub Actions variable NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to the browser publishable key. Set NEXT_PUBLIC_DEMO_URL to the public function URL ending in /functions/v1/macyans-demo. Enable GitHub Actions as the Pages source. The workflow exports the frontend from an isolated directory and publishes only .pages/out. To build it locally, set both environment variables and run `npm run build:pages`. NEXT_PUBLIC_BASE_PATH defaults to /macyans-lucky-draw.
+
+Never place passwords, secret keys or session tokens in public variables or static files.

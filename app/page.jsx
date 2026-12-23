@@ -342,9 +342,9 @@ export default function Home() {
         <button className="how" onClick={() => open("How it works")}>
           How it works
         </button>
-        {!process.env.NEXT_PUBLIC_DEMO_URL && <button id="admin" onClick={() => open("Admin sign in")}>
+        {state.preview ? <button id="admin" onClick={() => open("Admin sign in")}>
           Admin
-        </button>}
+        </button> : <a id="admin" href={base+"/admin/"}>Admin</a>}
       </footer>
 
       <dialog aria-labelledby="title" ref={dialog} onClose={() => setTitle("")}>

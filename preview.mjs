@@ -60,6 +60,7 @@ export async function startPreview(port, adminPassword) {
         SUPABASE_URL: "http://127.0.0.1:" + rpc.address().port,
         SUPABASE_SECRET_KEY: key,
         ADMIN_PASSWORD: adminPassword,
+        MACYANS_PREVIEW: "1",
         NEXT_TELEMETRY_DISABLED: "1",
       },
     },
